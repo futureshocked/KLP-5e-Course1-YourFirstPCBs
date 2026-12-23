@@ -27,3 +27,15 @@ a restart point if a step went wrong.
 
 `14-plotted` is the finished board. If you build the blinker yourself in activity A1.1,
 compare your result against this stage, not against the exact steps that got you there.
+
+## Correction: the footprint of C2
+
+C2 is a 10 µF electrolytic capacitor, which is polarised. From stage `05` on, these files
+use KiCad's non-polarised footprint for it, `C_Radial_D4.0mm_H5.0mm_P1.50mm`, as shown in
+lecture L1.6. The better choice is `CP_Radial_D4.0mm_P1.50mm`, in the same `Capacitor_THT`
+library. The schematic symbol is correct, so leave it as it is.
+
+The stages are unchanged so that they match the videos, and the board works as it is: both
+footprints have the same pad positions, pad size and holes. The `C_` footprint has no
+polarity mark, so check the direction when you solder C2. The positive (longer) lead goes in
+pad 1, on the `TIMING` net, and the negative lead goes in pad 2, on `GND`.
