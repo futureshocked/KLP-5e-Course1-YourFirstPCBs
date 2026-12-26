@@ -24,3 +24,22 @@ else changes.
 | `08-drc-clean` | Ground pour and stitching via added; DRC reports 0 errors and 0 unconnected items |
 | `09-silkscreen-done` | Reference designators resized and moved, text added on the silkscreen |
 | `10-3d-models` | 3D models attached; the finished board (the worked solution for A5.2) |
+
+## Correction (26 December 2026): SW1 and C2
+
+**If you built this board from files downloaded before this date, don't connect a battery until
+pin 3 of `SW1` is isolated from ground.** Pin 3 was wired to `GND`. Pin 1 is the switch's moving
+contact and carries the battery's positive side, so moving the switch to OFF short-circuited the
+battery. The ERC and DRC don't report this.
+
+1. **`SW1`:** pin 3 now has a no-connect flag and is isolated from the ground pour.
+2. **`C2`:** it is a polarised electrolytic, so it now uses the `C_Polarized` symbol and the
+   `CP_Radial_D5.0mm_P2.00mm` footprint. The pads are in the same places as before. The positive
+   (longer) lead goes in pad 1, on `OUT_P`.
+
+Stages `04` to `10` are corrected, so they differ from the videos in these two places. To correct
+your own copy, delete the `GND` symbol at pin 3 of `SW1`, place a no-connect flag there (`Q`),
+update the board (`F8`), refill the zones (`B`) and run the DRC again.
+
+Stage `04-schematic-complete` still has `Q1` pin 1 unconnected, on purpose: lecture 5.5 finds that
+mistake with the ERC and fixes it. Compare your Activity A5.1 schematic with `04b-erc-clean`.
